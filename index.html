@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Письмо Деду Морозу</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0a2e38 0%, #1a0b2e 100%);
+            color: #f0f0f0;
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(120, 119, 198, 0.05) 0%, transparent 20%);
+            z-index: -1;
+        }
+        
+        .snowflake {
+            position: fixed;
+            background-color: white;
+            border-radius: 50%;
+            opacity: 0.8;
+            z-index: -1;
+            animation-name: fall;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+        }
+        
+        @keyframes fall {
+            0% { transform: translateY(-100px) rotate(0deg); }
+            100% { transform: translateY(100vh) rotate(360deg); }
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .envelope {
+            background: linear-gradient(to bottom right, #8b0000, #6a0b0b);
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            margin-top: 20px;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid #d4af37;
+        }
+        
+        .envelope::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" opacity="0.05"><path fill="%23FFFFFF" d="M50,5L60,40H95L65,60L75,95L50,75L25,95L35,60L5,40H40Z"/></svg>');
+            z-index: 0;
+        }
+        
+        .letter-content {
+            position: relative;
+            z-index: 1;
+            line-height: 1.6;
+            font-size: 18px;
+            background-color: rgba(255, 250, 240, 0.95);
+            color: #333;
+            padding: 40px;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            border-left: 8px solid #8b0000;
+        }
+        
+        .letter-content p {
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #d4af37;
+        }
+        
+        .header h1 {
+            font-size: 2.8rem;
+            color: #ffcc00;
+            text-shadow: 3px 3px 0 #8b0000, 6px 6px 0 rgba(0, 0, 0, 0.2);
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            color: #e0e0ff;
+            font-style: italic;
+        }
+        
+        .wishes {
+            background: linear-gradient(to right, #1e3c72, #2a5298);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 25px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            border-left: 8px solid #ffcc00;
+        }
+        
+        .wishes h3 {
+            color: #ffcc00;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .wishes ul {
+            list-style-type: none;
+            padding-left: 10px;
+        }
+        
+        .wishes li {
+            padding: 8px 0;
+            font-size: 1.1rem;
+            position: relative;
+            padding-left: 30px;
+        }
+        
+        .wishes li::before {
+            content: '❄️';
+            position: absolute;
+            left: 0;
+            top: 8px;
+        }
+        
+        .gifts-section {
+            background: linear-gradient(to right, #0b3d0b, #1a5c1a);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 25px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            border-left: 8px solid #ffcc00;
+        }
+        
+        .gifts-section h3 {
+            color: #ffcc00;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .gifts-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .gift-item {
+            background-color: rgba(255, 255, 255, 0.9);
+            color: #222;
+            padding: 15px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .gift-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .gift-icon {
+            font-size: 1.8rem;
+            color: #8b0000;
+            flex-shrink: 0;
+        }
+        
+        .gift-text {
+            font-size: 1rem;
+        }
+        
+        .signature {
+            text-align: right;
+            margin-top: 30px;
+            font-style: italic;
+            font-size: 1.2rem;
+            color: #8b0000;
+            padding-top: 20px;
+            border-top: 1px dashed #8b0000;
+        }
+        
+        .decoration {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 30px 0;
+        }
+        
+        .decoration i {
+            font-size: 2.5rem;
+            color: #ffcc00;
+            animation: bounce 2s infinite alternate;
+        }
+        
+        @keyframes bounce {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-20px); }
+        }
+        
+        .decoration i:nth-child(2) {
+            animation-delay: 0.2s;
+            color: #ff6b6b;
+        }
+        
+        .decoration i:nth-child(3) {
+            animation-delay: 0.4s;
+            color: #4ecdc4;
+        }
+        
+        .decoration i:nth-child(4) {
+            animation-delay: 0.6s;
+            color: #ffcc00;
+        }
+        
+        .date {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #ccc;
+            margin-bottom: 10px;
+            background-color: rgba(0, 0, 0, 0.3);
+            padding: 10px;
+            border-radius: 5px;
+            display: inline-block;
+            margin-left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .letter-content {
+                padding: 20px;
+                font-size: 16px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .gifts-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-star"></i> Письмо Деду Морозу <i class="fas fa-star"></i></h1>
+            <p>Волшебное послание из далёкого города</p>
+        </div>
+        
+        <div class="date">
+            <i class="fas fa-calendar-alt"></i> Дата письма: 31.01.26
+        </div>
+        
+        <div class="envelope">
+            <div class="letter-content">
+                <p>Пишет тебе, Дедушка Мороз, твой запоздалый внучок.</p>
+                
+                <div class="wishes">
+                    <h3><i class="fas fa-gifts"></i> Всем кто читает письмо хочу пожелать:</h3>
+                    <ul style="color: #f0f0f0;">
+                        <li>Жирные заказы</li>
+                        <li>Крепкого здоровья</li>
+                        <li>Магии и волшебства</li>
+                    </ul>
+                </div>
+                
+                <p>А теперь обращаюсь к тебе, загадочный, великий, неповторимый, могучий, прекрасный, изумительный, удивительный, таинственный, чарующий, ужасающий, прекрасный, страстный дух, который летает по этому миру и делает детей счастливее.</p>
+                
+                <p>А теперь восемнадцатилетнее детя по имени: Дикий, по фамилии: Егор хочет подарков на этот год, а именно:</p>
+                
+                <div class="gifts-section">
+                    <h3><i class="fas fa-sleigh"></i> Список желаемых подарков:</h3>
+                    <div class="gifts-list">
+                        <div class="gift-item">
+                            <div class="gift-icon"><i class="fas fa-headphones"></i></div>
+                            <div class="gift-text">Наушники Apple AirPods Pro</div>
+                        </div>
+                        <div class="gift-item">
+                            <div class="gift-icon"><i class="fas fa-headphones"></i></div>
+                            <div class="gift-text">Наушники Logitech G PRO X Wireless</div>
+                        </div>
+                        <div class="gift-item">
+                            <div class="gift-icon"><i class="fas fa-mouse"></i></div>
+                            <div class="gift-text">Мышь Logitech G PRO X SUPERLIGHT 2</div>
+                        </div>
+                        <div class="gift-item">
+                            <div class="gift-icon"><i class="fas fa-keyboard"></i></div>
+                            <div class="gift-text">Клавиатура Montech MKey 75 PRO Freedom</div>
+                        </div>
+                        <div class="gift-item">
+                            <div class="gift-icon"><i class="fas fa-keyboard"></i></div>
+                            <div class="gift-text">Клавиатура Attack Shark M86</div>
+                        </div>
+                        <div class="gift-item">
+                            <div class="gift-icon"><i class="fas fa-square"></i></div>
+                            <div class="gift-text">Коврик Lamzu Energon</div>
+                        </div>
+                        <div class="gift-item">
+                            <div class="gift-icon"><i class="fas fa-square"></i></div>
+                            <div class="gift-text">Коврик Lamzu Energon (ещё один)</div>
+                        </div>
+                        <div class="gift-item">
+                            <div class="gift-icon"><i class="fas fa-square"></i></div>
+                            <div class="gift-text">Коврик Дарк Проджект MD3a Black</div>
+                        </div>
+                        <div class="gift-item">
+                            <div class="gift-icon"><i class="fas fa-square"></i></div>
+                            <div class="gift-text">Коврик Дарк Проджект MD3a White</div>
+                        </div>
+                        <div class="gift-item">
+                            <div class="gift-icon"><i class="fas fa-gamepad"></i></div>
+                            <div class="gift-text">И конечно же PS5!</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="decoration">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-heart"></i>
+                    <i class="fas fa-snowflake"></i>
+                    <i class="fas fa-candy-cane"></i>
+                </div>
+                
+                <div class="signature">
+                    С уважением и надеждой,<br>
+                    <strong>Дикий Егор</strong><br>
+                    Твой запоздалый внучок
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Это письмо было отправлено в цифровом виде с помощью магии интернета.</p>
+            <p>© 2026. Все права на новогоднее настроение защищены.</p>
+        </div>
+    </div>
+
+    <script>
+        // Подсветка элементов при наведении
+        function setupHoverEffects() {
+            const gifts = document.querySelectorAll('.gift-item');
+            gifts.forEach(gift => {
+                gift.addEventListener('mouseenter', function() {
+                    this.style.backgroundColor = '#fffdf0';
+                });
+                
+                gift.addEventListener('mouseleave', function() {
+                    this.style.backgroundColor = 'rgba(255, 255, 255, 0.9)';
+                });
+            });
+        }
+        
+        // Инициализация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            createSnowflakes();
+            setupHoverEffects();
+            
+            // Добавляем мерцающий эффект заголовку
+            const title = document.querySelector('.header h1');
+            setInterval(() => {
+                title.style.textShadow = `
+                    3px 3px 0 #8b0000, 
+                    6px 6px 0 rgba(0, 0, 0, 0.2),
+                    0 0 15px ${Math.random() > 0.5 ? '#ffcc00' : '#ffffff'}
+                `;
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
